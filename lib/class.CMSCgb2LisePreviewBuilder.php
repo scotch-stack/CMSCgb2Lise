@@ -54,6 +54,8 @@ class CMSCgb2LisePreviewBuilder
                 'valid_article_categories' => $this->countValidRelationships(),
                 'warnings' => $this->countWarnings(),
             ],
+            'status_breakdown' => $this->statusBreakdown(),
+            'custom_field_type_breakdown' => $this->customFieldTypeBreakdown(),
             'type_mappings' => self::typeMappings(),
             'core_fields' => $core_fields,
             'field_mappings' => $field_mappings,
@@ -458,6 +460,40 @@ class CMSCgb2LisePreviewBuilder
             $count += count($items);
         }
         return $count;
+    }
+
+    private function statusBreakdown()
+    {
+        $counts = [];
+        foreach ($this->data['articles'] as $article) {
+            $status = trim((string)$article['status']);
+            if ($status === '') {
+                $status = '[blank]';
+            }
+            if (!isset($counts[$status])) {
+                $counts[$status] = 0;
+            }
+            $counts[$status]++;
+        }
+        ksort($counts);
+        return $counts;
+    }
+
+    private function customFieldTypeBreakdown()
+    {
+        $counts = [];
+        foreach ($this->data['fielddefs'] as $fielddef) {
+            $type = trim((string)$fielddef['type']);
+            if ($type === '') {
+                $type = '[blank]';
+            }
+            if (!isset($counts[$type])) {
+                $counts[$type] = 0;
+            }
+            $counts[$type]++;
+        }
+        ksort($counts);
+        return $counts;
     }
 
     private function uploadPathPattern()

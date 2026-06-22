@@ -28,7 +28,7 @@ class CMSCgb2Lise extends XTModule
 
     public function GetVersion()
     {
-        return '0.4';
+        return '0.6';
     }
 
     public function GetAdminDescription()

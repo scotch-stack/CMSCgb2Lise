@@ -27,7 +27,7 @@
 <h4>{$mod->Lang('future_stages')}</h4>
 <ul>
     <li>{$mod->Lang('future_stage_static_data')}</li>
-    <li>{$mod->Lang('future_stage_mock_import')} - {$mod->Lang('stage_status_current')}</li>
+    <li>{$mod->Lang('future_stage_mock_import')}</li>
     <li>{$mod->Lang('future_stage_audit')}</li>
-    <li>{$mod->Lang('future_stage_live_import')}</li>
+    <li>{$mod->Lang('future_stage_live_import')} - {$mod->Lang('stage_status_current')}</li>
 </ul>

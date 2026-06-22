@@ -11,6 +11,9 @@ class CMSCgb2LiseMockImporter
     private $data;
     private $preview;
     private $uploads_path;
+    private $source;
+    private $source_label;
+    private $target_description;
     private $asset_copier;
     private $tracker;
     private $field_map = [];
@@ -31,6 +34,9 @@ class CMSCgb2LiseMockImporter
         $this->data = $data;
         $this->preview = $preview;
         $this->uploads_path = isset($options['uploads_path']) ? $options['uploads_path'] : dirname(dirname(dirname(__DIR__))) . '/uploads';
+        $this->source = isset($options['source']) ? $options['source'] : 'mock';
+        $this->source_label = isset($options['source_label']) ? $options['source_label'] : 'Mock';
+        $this->target_description = isset($options['target_description']) ? $options['target_description'] : 'Imported mock CGBlog content.';
         $this->asset_copier = new CMSCgb2LiseAssetCopier($this->uploads_path);
         $this->tracker = new CMSCgb2LiseImportTracker();
     }
@@ -82,6 +88,7 @@ class CMSCgb2LiseMockImporter
 
         return [
             'suffix' => $suffix,
+            'source' => $this->source,
             'module_name' => $module_name,
             'friendly_name' => $friendly_name,
             'directory_key' => CMSCgb2LisePreviewBuilder::directoryKey($suffix),
@@ -104,7 +111,7 @@ class CMSCgb2LiseMockImporter
 
         try {
             $this->tracker->createJob($preflight);
-            $this->tracker->log('info', 'Mock import job started.', $preflight['module_name']);
+            $this->tracker->log('info', $this->source_label . ' import job started.', $preflight['module_name']);
 
             $target = $this->createTargetInstance($preflight);
             $field_result = $this->createFielddefs($target, $preflight);
@@ -122,7 +129,7 @@ class CMSCgb2LiseMockImporter
             ];
 
             $this->tracker->completeJob('completed', $summary);
-            $this->tracker->log('info', 'Mock import job completed.', serialize($summary));
+            $this->tracker->log('info', $this->source_label . ' import job completed.', serialize($summary));
 
             return [
                 'ok' => true,
@@ -213,7 +220,7 @@ class CMSCgb2LiseMockImporter
         // LISE instances read these exact preference keys, so they intentionally use LISE's names.
         $target->SetPreference('friendlyname', $preflight['friendly_name']);
         $target->SetPreference('adminsection', 'content');
-        $target->SetPreference('moddescription', 'Imported mock CGBlog content.');
+        $target->SetPreference('moddescription', $this->target_description);
         $target->SetPreference('hide_alias', 0);
         $target->SetPreference('hide_slug', 0);
         $target->SetPreference('hide_time_control', 0);

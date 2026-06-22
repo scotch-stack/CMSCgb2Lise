@@ -1,3 +1,18 @@
+<h3>Version 0.6</h3>
+<ul>
+    <li>Collapsed the live import admin interface into a simpler single-page workflow.</li>
+    <li>Changed the preflight report into an expandable/collapsible section.</li>
+    <li>Kept mock import screens hidden while live import testing continues.</li>
+</ul>
+
+<h3>Version 0.5</h3>
+<ul>
+    <li>Added Stage 05 live CGBlog source extraction from the installed CGBlog tables.</li>
+    <li>Added a Live CGBlog Import admin tab with source table checks, preview counts, status breakdown, custom field type breakdown, warnings, preflight, and import controls.</li>
+    <li>Reused the existing LISE import pipeline for live data after normalizing CGBlog rows into the same source shape as the mock fixture.</li>
+    <li>Recorded live migration jobs with a live_cgblog source label while keeping mock import support available for testing.</li>
+</ul>
+
 <h3>Version 0.4</h3>
 <ul>
     <li>Completed the Stage 04 audit gate after the mock LISE import milestone.</li>
