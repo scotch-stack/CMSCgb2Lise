@@ -126,7 +126,7 @@
             </tbody>
         </table>
 
-        <h4>{$mod->Lang('mock_preview_type_mappings')}</h4>
+        <h4>{$mod->Lang('type_mappings')}</h4>
         <table class="pagetable">
             <thead>
                 <tr>
@@ -146,7 +146,7 @@
             </tbody>
         </table>
 
-        <h4>{$mod->Lang('mock_preview_warnings')}</h4>
+        <h4>{$mod->Lang('validation_warnings')}</h4>
         {foreach from=$live_preview.warnings key=warning_group item=warnings}
             <h5>{$warning_group}</h5>
             {if $warnings|@count > 0}

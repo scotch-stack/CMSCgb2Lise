@@ -56,13 +56,13 @@ class CMSCgb2LiseCGBlogSource
 
     private function loadCmsUsers()
     {
-        $rows = $this->db->GetArray('SELECT username, first_name, last_name FROM ' . $this->prefix . 'users ORDER BY username');
+        $rows = $this->db->GetArray('SELECT username, first_name, last_name FROM ' . $this->table('users') . ' ORDER BY username');
         return is_array($rows) ? $rows : [];
     }
 
     private function loadFielddefs()
     {
-        $rows = $this->db->GetArray('SELECT * FROM ' . $this->prefix . 'module_cgblog_fielddefs ORDER BY item_order, id');
+        $rows = $this->db->GetArray('SELECT * FROM ' . $this->table('module_cgblog_fielddefs') . ' ORDER BY item_order, id');
         $out = [];
         if (!is_array($rows)) {
             return $out;
@@ -86,7 +86,7 @@ class CMSCgb2LiseCGBlogSource
 
     private function loadCategories()
     {
-        $rows = $this->db->GetArray('SELECT * FROM ' . $this->prefix . 'module_cgblog_categories ORDER BY hierarchy, item_order, id');
+        $rows = $this->db->GetArray('SELECT * FROM ' . $this->table('module_cgblog_categories') . ' ORDER BY hierarchy, item_order, id');
         $out = [];
         if (!is_array($rows)) {
             return $out;
@@ -109,7 +109,7 @@ class CMSCgb2LiseCGBlogSource
 
     private function loadArticles()
     {
-        $rows = $this->db->GetArray('SELECT * FROM ' . $this->prefix . 'module_cgblog ORDER BY cgblog_date DESC, cgblog_id DESC');
+        $rows = $this->db->GetArray('SELECT * FROM ' . $this->table('module_cgblog') . ' ORDER BY cgblog_date DESC, cgblog_id DESC');
         $out = [];
         if (!is_array($rows)) {
             return $out;
@@ -137,13 +137,13 @@ class CMSCgb2LiseCGBlogSource
 
     private function loadArticleCategories()
     {
-        $rows = $this->db->GetArray('SELECT blog_id, category_id FROM ' . $this->prefix . 'module_cgblog_blog_categories ORDER BY blog_id, category_id');
+        $rows = $this->db->GetArray('SELECT blog_id, category_id FROM ' . $this->table('module_cgblog_blog_categories') . ' ORDER BY blog_id, category_id');
         return is_array($rows) ? $rows : [];
     }
 
     private function loadFieldvals()
     {
-        $rows = $this->db->GetArray('SELECT cgblog_id, fielddef_id, value FROM ' . $this->prefix . 'module_cgblog_fieldvals ORDER BY cgblog_id, fielddef_id');
+        $rows = $this->db->GetArray('SELECT cgblog_id, fielddef_id, value FROM ' . $this->table('module_cgblog_fieldvals') . ' ORDER BY cgblog_id, fielddef_id');
         return is_array($rows) ? $rows : [];
     }
 
@@ -156,6 +156,27 @@ class CMSCgb2LiseCGBlogSource
             'module_cgblog_fielddefs',
             'module_cgblog_fieldvals',
         ];
+    }
+
+    private function allowedTables()
+    {
+        $tables = $this->requiredTables();
+        $tables[] = 'users';
+        return $tables;
+    }
+
+    private function table($name)
+    {
+        if (!in_array($name, $this->allowedTables(), true)) {
+            throw new RuntimeException('Invalid CGBlog source table requested.');
+        }
+
+        $table = $this->prefix . $name;
+        if (!preg_match('/^[A-Za-z0-9_]+$/', $table)) {
+            throw new RuntimeException('Invalid CGBlog source table name.');
+        }
+
+        return $table;
     }
 
     private function tableExists($table)
@@ -173,7 +194,7 @@ class CMSCgb2LiseCGBlogSource
         set_error_handler(function () {
             return true;
         });
-        $attrs = unserialize($value);
+        $attrs = unserialize($value, ['allowed_classes' => false]);
         restore_error_handler();
 
         return is_array($attrs) ? $attrs : [];

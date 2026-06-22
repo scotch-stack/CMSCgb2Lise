@@ -5,7 +5,9 @@
  * Admin-only CMS Made Simple module for migrating CGBlog content into
  * newly created LISE instances.
  *
- * Copyright: 2026
+ * Author: John Scotcher, with AI assistance from ChatGPT Codex
+ * Maintainer: John Scotcher, The CMS Made Simple Foundation
+ * Copyright: 2026 John Scotcher, The CMS Made Simple Foundation
  * License: MIT
  */
 if (!defined('CMS_VERSION')) exit;
@@ -28,7 +30,7 @@ class CMSCgb2Lise extends XTModule
 
     public function GetVersion()
     {
-        return '0.6';
+        return '0.8';
     }
 
     public function GetAdminDescription()
@@ -77,12 +79,12 @@ class CMSCgb2Lise extends XTModule
 
     public function GetAuthor()
     {
-        return 'CMS Made Simple site tools';
+        return 'John Scotcher, with AI assistance from ChatGPT Codex';
     }
 
     public function GetAuthorEmail()
     {
-        return 'webmaster@example.com';
+        return 'john@cmsmadesimple.org';
     }
 
     public function InstallPostMessage()

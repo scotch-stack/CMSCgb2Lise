@@ -16,7 +16,7 @@ class CMSCgb2LiseImportTracker
         $query = 'INSERT INTO ' . cms_db_prefix() . 'module_cmscgb2lise_jobs
                   (source, target_module, target_friendly_name, status, created_date, summary)
                   VALUES (?, ?, ?, ?, NOW(), ?)';
-        $source = isset($preflight['source']) ? $preflight['source'] : 'mock';
+        $source = isset($preflight['source']) ? $preflight['source'] : 'live_cgblog';
         $db->Execute($query, [$source, $preflight['module_name'], $preflight['friendly_name'], 'running', '']);
         $this->job_id = $db->Insert_ID();
     }

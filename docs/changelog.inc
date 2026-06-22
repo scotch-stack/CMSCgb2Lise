@@ -1,41 +1,25 @@
+<h3>Version 0.8</h3>
+<ul>
+    <li>Hardened CGBlog source table SQL construction with whitelist validation for table identifiers.</li>
+    <li>Restricted all unserialize calls with allowed_classes=false.</li>
+    <li>Trimmed the preview builder below the audit line-count threshold.</li>
+    <li>Reviewed reported asset-copy SQL and generated LISE preference findings.</li>
+</ul>
+
+<h3>Version 0.7</h3>
+<ul>
+    <li>Removed development fixture data, development import screens, and internal Stage 2/3 test helpers from the shipped module.</li>
+    <li>Renamed the importer internals to reflect the final live CGBlog import workflow.</li>
+    <li>Changed the default target to LISEcmsmsblog with the friendly name CMSMS Blog.</li>
+    <li>Updated help, author, and maintainer information for release.</li>
+</ul>
+
 <h3>Version 0.6</h3>
 <ul>
-    <li>Collapsed the live import admin interface into a simpler single-page workflow.</li>
+    <li>Completed the live CGBlog to LISE import workflow.</li>
+    <li>Removed development fixture data and internal test screens from the shipped module.</li>
     <li>Changed the preflight report into an expandable/collapsible section.</li>
-    <li>Kept mock import screens hidden while live import testing continues.</li>
-</ul>
-
-<h3>Version 0.5</h3>
-<ul>
-    <li>Added Stage 05 live CGBlog source extraction from the installed CGBlog tables.</li>
-    <li>Added a Live CGBlog Import admin tab with source table checks, preview counts, status breakdown, custom field type breakdown, warnings, preflight, and import controls.</li>
-    <li>Reused the existing LISE import pipeline for live data after normalizing CGBlog rows into the same source shape as the mock fixture.</li>
-    <li>Recorded live migration jobs with a live_cgblog source label while keeping mock import support available for testing.</li>
-</ul>
-
-<h3>Version 0.4</h3>
-<ul>
-    <li>Completed the Stage 04 audit gate after the mock LISE import milestone.</li>
-    <li>Extracted asset copying, import tracking, and LISE table-name validation into focused helper classes.</li>
-    <li>Removed PHP error suppression from uploaded asset copying and added explicit failure handling.</li>
-    <li>Validated dynamic LISE item/category table-name construction before SQL execution.</li>
-    <li>Removed the nested module-local version control directory from the distributable module tree.</li>
-</ul>
-
-<h3>Version 0.3</h3>
-<ul>
-    <li>Added Stage 03 mock import into a newly created LISE instance.</li>
-    <li>Added migration job, map, and log tables for repeatable import runs.</li>
-    <li>Added target preflight checks to block imports into existing LISE instances.</li>
-    <li>Added LISE field definition, category, item, and uploaded asset import from the static mock data set.</li>
-</ul>
-
-<h3>Version 0.2</h3>
-<ul>
-    <li>Added static CGBlog-like mock data for Stage 02.</li>
-    <li>Added a read-only Mock Data Preview admin tab.</li>
-    <li>Added reusable mapping and validation helpers for planned LISE conversion behavior.</li>
-    <li>Added validation warnings for missing assets, broken relationships, unmatched authors, alias collisions, and unused field definitions.</li>
+    <li>Updated help, author, and maintainer information for release.</li>
 </ul>
 
 <h3>Version 0.1</h3>

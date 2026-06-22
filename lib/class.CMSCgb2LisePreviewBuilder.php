@@ -1,6 +1,5 @@
 <?php
 if (!defined('CMS_VERSION') && php_sapi_name() !== 'cli') exit;
-
 class CMSCgb2LisePreviewBuilder
 {
     private $data;
@@ -16,7 +15,6 @@ class CMSCgb2LisePreviewBuilder
         'aliases' => [],
         'fielddefs' => [],
     ];
-
     public function __construct(array $data, array $options = [])
     {
         $this->data = $data;
@@ -26,7 +24,6 @@ class CMSCgb2LisePreviewBuilder
             'uploads_url_prefix' => 'uploads',
         ], $options);
     }
-
     public function build()
     {
         $this->indexSource();
@@ -71,7 +68,6 @@ class CMSCgb2LisePreviewBuilder
             ],
         ];
     }
-
     public static function typeMappings()
     {
         return [
@@ -92,7 +88,6 @@ class CMSCgb2LisePreviewBuilder
         $name = preg_replace('/[^a-z0-9]+/', '', $name);
         return $name !== '' ? $name : 'newblog';
     }
-
     public static function fieldAlias($name, array &$seen)
     {
         $alias = strtolower(trim($name));
@@ -104,7 +99,6 @@ class CMSCgb2LisePreviewBuilder
 
         return self::uniqueAlias($alias, $seen, '_');
     }
-
     public static function itemAlias($value, array &$seen)
     {
         $alias = strtolower(trim($value));

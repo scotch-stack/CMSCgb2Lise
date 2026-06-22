@@ -5,7 +5,7 @@ require_once __DIR__ . '/class.CMSCgb2LiseAssetCopier.php';
 require_once __DIR__ . '/class.CMSCgb2LiseImportTracker.php';
 require_once __DIR__ . '/class.CMSCgb2LiseLiseTables.php';
 
-class CMSCgb2LiseMockImporter
+class CMSCgb2LiseImporter
 {
     private $module;
     private $data;
@@ -34,9 +34,9 @@ class CMSCgb2LiseMockImporter
         $this->data = $data;
         $this->preview = $preview;
         $this->uploads_path = isset($options['uploads_path']) ? $options['uploads_path'] : dirname(dirname(dirname(__DIR__))) . '/uploads';
-        $this->source = isset($options['source']) ? $options['source'] : 'mock';
-        $this->source_label = isset($options['source_label']) ? $options['source_label'] : 'Mock';
-        $this->target_description = isset($options['target_description']) ? $options['target_description'] : 'Imported mock CGBlog content.';
+        $this->source = isset($options['source']) ? $options['source'] : 'live_cgblog';
+        $this->source_label = isset($options['source_label']) ? $options['source_label'] : 'Live CGBlog';
+        $this->target_description = isset($options['target_description']) ? $options['target_description'] : 'Imported live CGBlog content.';
         $this->asset_copier = new CMSCgb2LiseAssetCopier($this->uploads_path);
         $this->tracker = new CMSCgb2LiseImportTracker();
     }
@@ -48,7 +48,7 @@ class CMSCgb2LiseMockImporter
         $name = strtolower($name);
         $name = preg_replace('/[^a-z]+/', '', $name);
 
-        return $name !== '' ? $name : 'blogimport';
+        return $name !== '' ? $name : 'cmsmsblog';
     }
 
     public static function moduleNameFromInput($name)
@@ -69,20 +69,20 @@ class CMSCgb2LiseMockImporter
 
         $errors = [];
         if (trim((string)$target_name) === '') {
-            $errors[] = $this->module->Lang('mock_import_error_empty_target');
+            $errors[] = $this->module->Lang('import_error_empty_target');
         }
 
         if (!preg_match('/^[a-z]+$/', trim((string)$target_name))) {
-            $errors[] = $this->module->Lang('mock_import_error_invalid_target');
+            $errors[] = $this->module->Lang('import_error_invalid_target');
         }
 
         if ($this->targetExists($module_name)) {
-            $errors[] = $this->module->Lang('mock_import_error_target_exists') . ' ' . $module_name;
+            $errors[] = $this->module->Lang('import_error_target_exists') . ' ' . $module_name;
         }
 
         foreach (['LISEFielddefOperations', 'LISECategoryOperations', 'LISEItemOperations', 'LISEDuplicator'] as $class) {
             if (!class_exists($class)) {
-                $errors[] = $this->module->Lang('mock_import_error_lise_class') . ' ' . $class;
+                $errors[] = $this->module->Lang('import_error_lise_class') . ' ' . $class;
             }
         }
 
@@ -154,20 +154,11 @@ class CMSCgb2LiseMockImporter
     public function latestJobs($limit = 10)
     {
         $db = cmsms()->GetDb();
-        $query = 'SELECT * FROM ' . cms_db_prefix() . 'module_cmscgb2lise_jobs ORDER BY job_id DESC';
-        $rows = $db->SelectLimit($query, $limit);
-        $jobs = [];
+        $limit = max(1, (int)$limit);
+        $query = 'SELECT * FROM ' . cms_db_prefix() . 'module_cmscgb2lise_jobs WHERE source = ? ORDER BY job_id DESC LIMIT ' . $limit;
+        $jobs = $db->GetArray($query, [$this->source]);
 
-        while ($rows && !$rows->EOF) {
-            $jobs[] = $rows->fields;
-            $rows->MoveNext();
-        }
-
-        if ($rows) {
-            $rows->Close();
-        }
-
-        return $jobs;
+        return is_array($jobs) ? $jobs : [];
     }
 
     private function targetExists($module_name)
