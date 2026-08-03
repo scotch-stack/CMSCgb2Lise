@@ -429,7 +429,7 @@ class CMSCgb2LisePreviewBuilder
             if (!isset($users[$author])) {
                 $this->warnings['authors'][] = [
                     'old_id' => (int)$article['cgblog_id'],
-                    'message' => 'Author username does not match a CMSMS user; Author field will be blank.',
+                    'message' => 'Author username does not match a CMSMS user; the original CGBlog author value will be preserved.',
                     'value' => $author,
                 ];
             }

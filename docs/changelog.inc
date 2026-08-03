@@ -1,3 +1,14 @@
+<h3>Version 1.0.0</h3>
+<ul>
+    <li>Promoted the module to its first stable release.</li>
+</ul>
+
+<h3>Version 0.9</h3>
+<ul>
+    <li>Preserved the original CGBlog author value when its username does not match a current CMSMS user.</li>
+    <li>Updated the preflight author warning to confirm that unmatched author data will still be imported.</li>
+</ul>
+
 <h3>Version 0.8</h3>
 <ul>
     <li>Hardened CGBlog source table SQL construction with whitelist validation for table identifiers.</li>

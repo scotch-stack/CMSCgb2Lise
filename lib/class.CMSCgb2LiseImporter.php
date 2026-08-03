@@ -456,7 +456,7 @@ class CMSCgb2LiseImporter
             }
         }
 
-        return '';
+        return $username;
     }
 
     private function fieldValuesByArticle()
